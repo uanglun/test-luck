@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日運勢測試機</title>
+    <style>
+        body {
+            font-family: 'Arial', '微軟正黑體', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f0f8ff;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+        #counter {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #666;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px; /* 按鈕之間的間距 */
+            margin-top: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        #draw-btn {
+            background-color: #4CAF50;
+        }
+        #draw-btn:hover {
+            background-color: #45a049;
+        }
+        #reset-btn {
+            background-color: #f44336;
+        }
+        #reset-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>每日運勢測試機</h1>
+    <div class="container">
+        <div id="result"></div>
+        <div id="counter">今天已抽籤 0 次</div>
+        <div class="button-group">
+            <button id="draw-btn" onclick="drawLottery()">抽籤！</button>
+            <button id="reset-btn" onclick="resetCount()">重設次數</button>
+        </div>
+    </div>
+
+    <script>
+        // 宣告一個變數來記錄抽籤次數，初始值為 0
+        let drawCount = 0; 
+
+        // 更新顯示的次數
+        document.getElementById('counter').textContent = "今天已抽籤 " + drawCount + " 次";
+
+        function drawLottery() {
+            // 每次點擊按鈕，次數就加 1
+            drawCount++;
+            
+            const fortunes = [
+                "今天你運氣不錯",
+                "今天你運氣不太好",
+                "今天你適合出門旅遊",
+                "今天你適合做你喜歡做的事情",
+                "今天你要照著父母的指示去做",
+                "今天你千萬不要惹父母生氣",
+                "今天你適合跟朋友出去玩",
+                "今天你遊戲會一直贏",
+                "今天你適合談戀愛",
+                "今天你出門要小心"
+            ];
+
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const todayFortune = fortunes[randomIndex];
+
+            document.getElementById('result').textContent = todayFortune + "。";
+            document.getElementById('counter').textContent = "今天已抽籤 " + drawCount + " 次";
+        }
+
+        function resetCount() {
+            drawCount = 0;
+            document.getElementById('counter').textContent = "今天已抽籤 0 次";
+            document.getElementById('result').textContent = ""; // 清空結果顯示
+        }
+    </script>
+
+</body>
+</html>
